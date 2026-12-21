@@ -85,7 +85,19 @@ pipeline {
                     date -Is
                     base_url="http://127.0.0.1:$APP_PORT"
 
-                    curl -fsS --retry 10 --retry-connrefused --retry-delay 2 --max-time 5 "$base_url/health"
+                    # Wait for the Java HTTP server to be ready, including connection resets.
+                    attempt=1
+                    until health=$(curl -fsS --connect-timeout 2 --max-time 3 "$base_url/health") && [ "$health" = "OK" ]; do
+                        if [ "$attempt" -ge 15 ]; then
+                            echo "Health check FAILED after 15 attempts"
+                            docker logs --tail 30 "$IMAGE_NAME" || true
+                            exit 1
+                        fi
+                        echo "Waiting for ShopCalc startup (attempt $attempt/15)"
+                        sleep 2
+                        attempt=$((attempt + 1))
+                    done
+                    echo "Health check PASSED: $health"
 
                     check_score() {
                         actual=$(curl -fsS --max-time 5 "$base_url/score?x=$1")
