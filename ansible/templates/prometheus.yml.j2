@@ -1,0 +1,16 @@
+# Managed by Ansible
+global:
+  scrape_interval: {{ scrape_interval }}
+  evaluation_interval: {{ scrape_interval }}
+rule_files:
+  - /etc/prometheus/alerts.yml
+scrape_configs:
+{% for job in scrape_jobs %}
+  - job_name: "{{ job.name }}"
+    metrics_path: "{{ job.metrics_path }}"
+    static_configs:
+      - targets:
+{% for target in job.targets %}
+          - "{{ target }}"
+{% endfor %}
+{% endfor %}
