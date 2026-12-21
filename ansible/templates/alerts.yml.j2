@@ -1,0 +1,18 @@
+# Managed by Ansible
+groups:
+  - name: shopcalc-alerts
+    rules:
+      - alert: AppDown
+        expr: up{job="shopcalc"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "ShopCalc is unavailable"
+      - alert: HighCPU
+        expr: 100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job="node",mode="idle"}[1m]))) > {{ cpu_threshold }}
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "CPU utilization exceeds {{ cpu_threshold }} percent"
