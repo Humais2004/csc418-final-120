@@ -14,6 +14,10 @@ public class Calculator {
         return a * b;
     }
 
+    public long score(int x) {
+        return 5L * x + 3;
+    }
+
     public int divide(int a, int b) {
         if (b == 0) {
             throw new IllegalArgumentException("Cannot divide by zero");
