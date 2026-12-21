@@ -36,7 +36,7 @@ class CalculatorTest {
 
     @Test
     void scoreOfFive() {
-        assertEquals(28L, calc.score(5));
+        assertEquals(29L, calc.score(5)); // E1: deliberate temporary failing assertion
     }
 
     @Test
