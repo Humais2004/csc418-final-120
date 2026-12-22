@@ -15,7 +15,7 @@ public class Calculator {
     }
 
     public long score(int x) {
-        return 5L * x + 3;
+        return 6L * x + 3;
     }
 
     public int divide(int a, int b) {
